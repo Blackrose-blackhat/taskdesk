@@ -230,6 +230,7 @@ test('a bare hour before a night starts is the small hours after it, not the aft
     assert.equal(parseWhen('tonight at 2', now), d(2026, 11, 21, 2));
     assert.equal(parseWhen('this evening 1:30', now), d(2026, 11, 21, 1, 30));
     assert.equal(parseWhen('tomorrow night 1', now), d(2026, 11, 22, 1));
+    assert.equal(parseWhen('tomorrow night 7', now), d(2026, 11, 21, 19));
   }
   assert.deepEqual(suggestWhen('tonight 1', d(2026, 11, 20, 9)).map((s) => s.label), ['Tonight 1 AM']);
   assert.equal(parseWhen('tonight 1pm', d(2026, 11, 20, 9)), d(2026, 11, 20, 13));
